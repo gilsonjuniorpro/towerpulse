@@ -41,8 +41,8 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 
 | ID | Slice | Status |
 |---:|---|---|
-| 021 | Add `BooleanGrid` level mask helper for build slots | todo |
-| 022 | Add build-slot model (row/col + world rect) | todo |
+| 021 | Add `BooleanGrid` level mask helper for build slots | done |
+| 022 | Add build-slot model (row/col + world rect) | done |
 | 023 | Add path waypoints model from A* result | todo |
 | 024 | Unit-test A* open grid route | todo |
 | 025 | Unit-test A* blocked / alternate route | todo |
@@ -58,7 +58,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 035 | Load empty TileMap stage for sector 1 fixture | todo |
 | 036 | Place tower on valid slot only | todo |
 | 037 | Reject invalid / occupied slot | todo |
-| 038 | Unit-test slot occupancy | todo |
+| 038 | Unit-test slot occupancy | done |
 | 039 | Add enemy move-along-path stepper | todo |
 | 040 | Leak enemy to base decrements lives | todo |
 | 041 | Wave clear when queue empty and spawns done | todo |
