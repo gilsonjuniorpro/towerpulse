@@ -6,6 +6,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,7 +61,12 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { reloadProgress() }
         setContent {
             MaterialTheme {
-                when (destination) {
+                AnimatedContent(
+                    targetState = destination,
+                    transitionSpec = { fadeIn(tween(280)) togetherWith fadeOut(tween(200)) },
+                    label = "destination",
+                ) { target ->
+                when (target) {
                     AppDestination.Start -> StartScreen(
                         credits = snapshot.credits,
                         onPlay = { destination = AppDestination.LevelSelect },
@@ -79,6 +89,7 @@ class MainActivity : ComponentActivity() {
                     AppDestination.HowToPlay -> HowToPlayScreen(
                         onBack = { destination = AppDestination.Start },
                     )
+                }
                 }
             }
         }
