@@ -30,4 +30,13 @@ enum class TowerKind(
         fireCooldownSeconds = 0.7f,
         slowFactor = 0.55f,
     ),
+    SPLASH(
+        id = "splash",
+        displayName = "Splash",
+        cost = 80,
+        range = 110f,
+        damage = 8f,
+        fireCooldownSeconds = 0.85f,
+        splashRadius = 48f,
+    ),
 }
