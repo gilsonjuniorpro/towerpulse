@@ -26,9 +26,9 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 008 | Add GitHub Actions unit-test workflow | done |
 | 009 | Add nightly / labeled androidTest emulator job | todo |
 | 010 | Add `.gitignore`, `proguard-rules`, debug signing note | done |
-| 011 | Document design tokens (sci-fi industrial cold) | todo |
-| 012 | Document atlas plan (towers, enemies, tiles, FX) | todo |
-| 013 | Add `docs/DESIGN.md` moodboard + motion rules | todo |
+| 011 | Document design tokens (sci-fi industrial cold) | done |
+| 012 | Document atlas plan (towers, enemies, tiles, FX) | done |
+| 013 | Add `docs/DESIGN.md` moodboard + motion rules | done |
 | 014 | Smoke `assembleDebug` on CI | done |
 | 015 | Keep Pulse JVM tests runnable under new package | done |
 | 016 | Add application theme (no generic purple) | done |
