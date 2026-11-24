@@ -104,7 +104,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 076 | Tower silhouette atlas frames (slow) | todo |
 | 077 | Tower silhouette atlas frames (splash) | todo |
 | 078 | Special family A loadout hook | done |
-| 079 | Special family B loadout hook | todo |
+| 079 | Special family B loadout hook | done |
 | 080 | Special family C loadout hook | todo |
 | 081 | CollisionWorld projectile ↔ enemy | todo |
 | 082 | Pool enemy recycle on death | todo |
