@@ -32,7 +32,7 @@ import ca.towerpulse.pulse.world.Stage
 /**
  * Playable Pulse host for tower defense matches.
  *
- * Letterboxed 800×480, FixedStep 60, tap build pads to place Kinetic towers.
+ * Letterboxed 800×480, FixedStep 60, palette to pick tower kind, tap pads to build.
  */
 class PulseDefenseActivity : PulseActivity() {
     private lateinit var loop: DefenseLoop
@@ -41,10 +41,15 @@ class PulseDefenseActivity : PulseActivity() {
     private lateinit var hudLives: TextView
     private lateinit var hudWave: TextView
     private lateinit var hudHint: TextView
+    private lateinit var btnPause: TextView
+    private lateinit var btnSpeed: TextView
+    private val paletteButtons = LinkedHashMap<TowerKind, TextView>()
     private val enemyNodes = HashMap<String, Rectangle>()
     private val towerNodes = HashMap<String, Rectangle>()
     private val shotNodes = ArrayList<Rectangle>()
     private var selectedKind: TowerKind = TowerKind.KINETIC
+    private var paused = false
+    private var speed = 1f
 
     override fun onBoot(): Pulse =
         Pulse(
@@ -77,6 +82,8 @@ class PulseDefenseActivity : PulseActivity() {
         hudLives = hudLabel("LIVES 20")
         hudWave = hudLabel("WAVE 1")
         hudHint = hudLabel("TAP PADS · KINETIC")
+        btnPause = actionChip("PAUSE") { togglePause() }
+        btnSpeed = actionChip("1x") { cycleSpeed() }
         hud.addView(hudGold)
         hud.addView(space())
         hud.addView(hudLives)
@@ -84,12 +91,40 @@ class PulseDefenseActivity : PulseActivity() {
         hud.addView(hudWave)
         hud.addView(space())
         hud.addView(hudHint)
+        hud.addView(space())
+        hud.addView(btnPause)
+        hud.addView(btnSpeed)
         root.addView(
             hud,
             FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP,
+            ),
+        )
+
+        val palette = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            setBackgroundColor(0xCC0B1220.toInt())
+            gravity = Gravity.CENTER
+        }
+        for (kind in TowerKind.entries) {
+            val chip = actionChip("${kind.displayName.uppercase()} ${kind.cost}") {
+                selectedKind = kind
+                refreshPalette()
+                hudHint.text = "TAP PADS · ${kind.displayName.uppercase()}"
+            }
+            paletteButtons[kind] = chip
+            palette.addView(chip)
+        }
+        refreshPalette()
+        root.addView(
+            palette,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM,
             ),
         )
         return root
@@ -244,7 +279,47 @@ class PulseDefenseActivity : PulseActivity() {
         hudGold.text = "GOLD ${h.gold}"
         hudLives.text = "LIVES ${h.lives}"
         hudWave.text = "WAVE ${h.waveIndex}/${h.waveCount}"
+        if (::btnPause.isInitialized) {
+            btnPause.text = if (paused) "RESUME" else "PAUSE"
+        }
+        if (::btnSpeed.isInitialized) {
+            btnSpeed.text = "${speed.toInt()}x"
+        }
     }
+
+    private fun togglePause() {
+        if (!::loop.isInitialized || loop.isFinished) return
+        paused = !paused
+        loop.setPaused(paused)
+        refreshHud()
+    }
+
+    private fun cycleSpeed() {
+        if (!::loop.isInitialized || loop.isFinished) return
+        speed = when (speed) {
+            1f -> 2f
+            2f -> 3f
+            else -> 1f
+        }
+        loop.setSpeed(speed)
+        refreshHud()
+    }
+
+    private fun refreshPalette() {
+        for ((kind, chip) in paletteButtons) {
+            val selected = kind == selectedKind
+            chip.setBackgroundColor(if (selected) 0xFF1E3A4F.toInt() else 0x00000000)
+            chip.setTextColor(
+                AndroidColor.parseColor(if (selected) "#3DDCFF" else "#9BB0C9"),
+            )
+        }
+    }
+
+    private fun actionChip(label: String, onClick: () -> Unit): TextView =
+        hudLabel(label).apply {
+            setPadding(dp(10), dp(6), dp(10), dp(6))
+            setOnClickListener { onClick() }
+        }
 
     private fun levelSchedule(level: Int): List<SpawnEvent> {
         val events = ArrayList<SpawnEvent>()
