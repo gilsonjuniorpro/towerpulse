@@ -95,7 +95,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 067 | Impact spark FX batch | done |
 | 068 | PointLight muzzle accent | done |
 | 069 | Tower idle / attack visual states | done |
-| 070 | Tower upgrade pulse motion | todo |
+| 070 | Tower upgrade pulse motion | done |
 | 071 | Buy tower spends gold | todo |
 | 072 | Upgrade tower spends gold | todo |
 | 073 | Sell tower refunds partial gold | todo |
