@@ -52,7 +52,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 029 | Add base lives model + lose when 0 | done |
 | 030 | Add gold wallet (earn / spend rules) | done |
 | 031 | Unit-test insufficient gold rejects buy | done |
-| 032 | Add sell / refund rule | todo |
+| 032 | Add sell / refund rule | done |
 | 033 | Add `DefenseLoop` stub on GL thread | done |
 | 034 | Add `PulseDefenseActivity` boot (letterbox 800×480) | done |
 | 035 | Load empty TileMap stage for sector 1 fixture | todo |
