@@ -121,8 +121,8 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 
 | ID | Slice | Status |
 |---:|---|---|
-| 091 | Enemy kinds: tank, fast, swarm, armored, boss | todo |
-| 092 | Unit-test enemy catalog stats | todo |
+| 091 | Enemy kinds: tank, fast, swarm, armored, boss | done |
+| 092 | Unit-test enemy catalog stats | done |
 | 093 | Enemy glyph atlas (readable silhouettes) | todo |
 | 094 | Biome 1 tile set (hero sector polish) | todo |
 | 095 | Biome 2–5 tile sets (same language) | todo |
