@@ -21,4 +21,13 @@ enum class TowerKind(
         damage = 12f,
         fireCooldownSeconds = 0.55f,
     ),
+    SLOW(
+        id = "slow",
+        displayName = "Slow",
+        cost = 65,
+        range = 100f,
+        damage = 4f,
+        fireCooldownSeconds = 0.7f,
+        slowFactor = 0.55f,
+    ),
 }
