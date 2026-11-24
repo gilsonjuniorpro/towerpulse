@@ -109,12 +109,12 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 081 | CollisionWorld projectile ↔ enemy | todo |
 | 082 | Pool enemy recycle on death | done |
 | 083 | Death dissolve FX | done |
-| 084 | Build SFX via Mixer | todo |
-| 085 | Shoot SFX via Mixer | todo |
-| 086 | Death SFX via Mixer | todo |
-| 087 | Accuracy stat (hits / shots) | todo |
-| 088 | Result card fields stub | todo |
-| 089 | Tower range ring preview on select | todo |
+| 084 | Build SFX via Mixer | done |
+| 085 | Shoot SFX via Mixer | done |
+| 086 | Death SFX via Mixer | done |
+| 087 | Accuracy stat (hits / shots) | done |
+| 088 | Result card fields stub | done |
+| 089 | Tower range ring preview on select | done |
 | 090 | Instrument: place tower valid/invalid | todo |
 
 ## 091–120 · Enemies, biomes, 15 levels
