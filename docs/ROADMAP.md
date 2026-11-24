@@ -96,10 +96,10 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 068 | PointLight muzzle accent | done |
 | 069 | Tower idle / attack visual states | done |
 | 070 | Tower upgrade pulse motion | done |
-| 071 | Buy tower spends gold | todo |
-| 072 | Upgrade tower spends gold | todo |
-| 073 | Sell tower refunds partial gold | todo |
-| 074 | Unit-test economy buy/upgrade/sell | todo |
+| 071 | Buy tower spends gold | done |
+| 072 | Upgrade tower spends gold | done |
+| 073 | Sell tower refunds partial gold | done |
+| 074 | Unit-test economy buy/upgrade/sell | done |
 | 075 | Tower silhouette atlas frames (kinetic) | todo |
 | 076 | Tower silhouette atlas frames (slow) | todo |
 | 077 | Tower silhouette atlas frames (splash) | todo |
