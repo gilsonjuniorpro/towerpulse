@@ -2,21 +2,21 @@
 
 The full engine README — how to use it, benefits, strengths, and weaknesses — lives next to the source:
 
-**[app/src/main/java/spacewar/ca/pulse/README.md](../app/src/main/java/spacewar/ca/pulse/README.md)**
+**[app/src/main/java/ca/towerpulse/pulse/README.md](../app/src/main/java/ca/towerpulse/pulse/README.md)**
 
-This page is a short index. Gameplay, menus, and save data live outside `spacewar.ca.pulse`. License: [NOTICE](../NOTICE).
+This page is a short index. Gameplay, menus, and save data live outside `ca.towerpulse.pulse`. License: [NOTICE](../NOTICE).
 
-**Source:** `app/src/main/java/spacewar/ca/pulse`  
-**Tests:** `app/src/test/java/spacewar/ca/pulse`  
+**Source:** `app/src/main/java/ca/towerpulse/pulse`  
+**Tests:** `app/src/test/java/ca/towerpulse/pulse`  
 **Host:** `PulseActivity` → `PulseView` → `Pulse`
 
-Pulse is the original 2D Kotlin runtime Spacewar uses for combat (GLES 2, Android-only, (c) 2026 Gilson Junior).
+Pulse is an original 2D Kotlin runtime (GLES 2, Android-only, (c) 2026 Gilson Junior). Tower Pulse hosts it for defense matches.
 
 ## What it does
 
 Pulse owns the frame clock, camera, scene graph, pointer routing, audio mixer, texture bank, and GLES 2 sprite batcher. Optional modules (tiles, A*, arcade physics, lights, bitmap fonts, menus, sensors) ship in the same tree so a later 2D game can use them without pulling AndEngine back in.
 
-Spacewar combat hosts Pulse from `PulseGameActivity` and ticks `MatchLoop` at 60 Hz. Compose screens stay Android UI.
+Tower Pulse hosts Pulse from `PulseDefenseActivity` and ticks `DefenseLoop` at 60 Hz. Compose screens stay Android UI.
 
 ## Host a game
 
@@ -52,7 +52,7 @@ Lifecycle:
 | `onPause` / `onResume` | Stops / starts the clock | UI |
 | `onDestroy` | `Pulse.dispose()` | UI |
 
-Override `wrapContent(surface)` to stack Android views on the GL surface (Spacewar HUD copy does this).
+Override `wrapContent(surface)` to stack Android views on the GL surface (localized HUD copy does this).
 
 ## Frame loop
 
@@ -71,7 +71,7 @@ Steppers:
 | `FixedStep(n)` | `n` ticks per second, leftover carried; max 8 catch-up ticks |
 | `LimitStep(n)` | At most `n` updates per second; surplus time is dropped |
 
-`Pulse.interpolationAlpha` is the 0..1 blend between the last `FixedStep` tick and the next. Variable and limit steppers report `1`. Spacewar draws on the tick and does not interpolate.
+`Pulse.interpolationAlpha` is the 0..1 blend between the last `FixedStep` tick and the next. Variable and limit steppers report `1`. Tower Pulse draws on the tick and does not interpolate.
 
 ## Coordinate spaces
 
@@ -103,9 +103,9 @@ A screen (`GameScreen` / `ScreenAdapter`) replaces stage **update and render** w
 
 `DrawContext` is the backend. `OpenGlDrawContext` batches textured quads on GLES 2. Tests use `RecordingDrawContext` (no GL).
 
-Load bitmaps with `AndroidTextures` on the UI thread, then let `TextureBank.upload()` run on the GL thread (`PulseView` does this each frame until textures are ready). `GpuTexture.setCompressed` accepts an ETC2 payload; Spacewar still ships PNG with power-of-two padding.
+Load bitmaps with `AndroidTextures` on the UI thread, then let `TextureBank.upload()` run on the GL thread (`PulseView` does this each frame until textures are ready). `GpuTexture.setCompressed` accepts an ETC2 payload; Tower Pulse ships PNG with power-of-two padding.
 
-`LoadQueue` decodes off the GL thread. Spacewar calls it from `PulseGameActivity.onAssets` so the first match does not hitch.
+`LoadQueue` decodes off the GL thread. Tower Pulse calls it from `PulseDefenseActivity.onAssets` so the first match does not hitch.
 
 ## Input
 
@@ -120,23 +120,23 @@ Register sticks and buttons with `Stage.addHotspot`. `Joystick`, `TouchButton`, 
 
 `Mixer` is the bus. `AndroidAudio` loads `SoundPool` samples and `MediaPlayer` songs. Keep asset file descriptors open until SoundPool reports load-complete before starting a loop. Volume is `mixer.sampleLevel(volume)`.
 
-Spacewar player engines (Falcon / Phantom / Titan) use that load-complete path. Enemy ships only play shot SFX.
+Tower Pulse keeps asset file descriptors open until SoundPool reports load-complete before looping sector music or build SFX.
 
 ## Extra modules
 
-These are first-class in Pulse. Spacewar does not have to call all of them.
+These are first-class in Pulse. A host does not have to call all of them.
 
-| Module | Types | Spacewar |
+| Module | Types | Tower Pulse |
 |---|---|---|
-| Tiles | `TmxLoader`, `TileMap` | Unused (sector catalogs) |
-| Path | `AStar`, `BooleanGrid` | Unused |
-| Physics | `Velocity`, `ArcadeWorld` (bounce only while closing) | Unused (`MatchLoop` motion) |
-| Collision | `Collision`, `SpatialHash`, `CollisionWorld` (Enter/Stay/Exit) | AABB overlaps in the match |
-| Lights | `PointLight` | Unused |
-| Fonts / menus | `BitmapFont`, `TextNode`, `MenuList` | Android `TextView` HUD |
-| Sensors | `AndroidSensors` | Stick + touch |
-| Packer | `SkylinePacker` | Unused |
-| Capture | `Screenshot` | Unused |
+| Tiles | `TmxLoader`, `TileMap` | Sector maps |
+| Path | `AStar`, `BooleanGrid` | Enemy routes |
+| Physics | `Velocity`, `ArcadeWorld` (bounce only while closing) | Optional knockback / specials |
+| Collision | `Collision`, `SpatialHash`, `CollisionWorld` (Enter/Stay/Exit) | Projectile hits |
+| Lights | `PointLight` | Muzzle / portal / ultimate accents |
+| Fonts / menus | `BitmapFont`, `TextNode`, `MenuList` | Android / Compose HUD copy |
+| Sensors | `AndroidSensors` | Touch build / speed / pause |
+| Packer | `SkylinePacker` | Atlas packing |
+| Capture | `Screenshot` | Unused in Phase 1 |
 
 ## Testing
 
@@ -171,8 +171,8 @@ Pulse tests are JVM-only. They never create an EGL context. Draw assertions go t
 | `pulse.screen` | `GameScreen` |
 | `pulse.math` | Vectors, boxes, matrices, color |
 
-## Spacewar wiring
+## Tower Pulse wiring
 
-`PulseGameActivity` letterboxes `MatchPlayfield` onto the device, loads art through `LoadQueue`, and attaches `MatchLoop` plus `CameraShake` as Pulse systems. `MatchChrome` puts the stick, fire / bomb / special, vitals, pause, and the bomb charge ring on `camera.overlay` in playfield units.
+`PulseDefenseActivity` letterboxes the defense playfield onto the device, loads art through `LoadQueue`, and attaches `DefenseLoop` plus optional `CameraShake` as Pulse systems. Build / speed / pause chrome sits on `camera.overlay` in playfield units so letterbox bars stay hit-safe.
 
-Combat simulation stays in `spacewar.ca.match`. Pulse does not know about ships, loot, or Room.
+Combat simulation stays in `ca.towerpulse.match` / `ca.towerpulse.gameplay`. Pulse does not know about towers, waves, or Room.
