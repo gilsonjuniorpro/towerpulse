@@ -57,7 +57,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 034 | Add `PulseDefenseActivity` boot (letterbox 800×480) | done |
 | 035 | Load empty TileMap stage for sector 1 fixture | done |
 | 036 | Place tower on valid slot only | done |
-| 037 | Reject invalid / occupied slot | todo |
+| 037 | Reject invalid / occupied slot | done |
 | 038 | Unit-test slot occupancy | done |
 | 039 | Add enemy move-along-path stepper | todo |
 | 040 | Leak enemy to base decrements lives | todo |
