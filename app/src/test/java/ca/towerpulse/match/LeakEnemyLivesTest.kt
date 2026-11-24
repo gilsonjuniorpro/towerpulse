@@ -2,21 +2,32 @@ package ca.towerpulse.match
 
 import ca.towerpulse.gameplay.economy.BaseLives
 import ca.towerpulse.gameplay.economy.GoldWallet
+import ca.towerpulse.gameplay.grid.BuildSlotGrid
+import ca.towerpulse.gameplay.path.EnemyRoute
+import ca.towerpulse.gameplay.path.Waypoint
 import ca.towerpulse.gameplay.wave.SpawnEvent
 import ca.towerpulse.gameplay.wave.SpawnScheduler
 import ca.towerpulse.gameplay.wave.WaveClock
+import ca.towerpulse.pulse.path.GridCell
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LeakEnemyLivesTest {
+    private fun testRoute() = EnemyRoute(
+        cells = listOf(GridCell(0, 0), GridCell(1, 0)),
+        waypoints = listOf(Waypoint(0f, 0f), Waypoint(100f, 0f)),
+    )
+
     @Test
     fun leak_decrementsLivesEachEnemy() {
         val defense = DefenseLoop(
             clock = WaveClock(60),
-            scheduler = SpawnScheduler(listOf(SpawnEvent("a", 0f), SpawnEvent("b", 0f))),
+            scheduler = SpawnScheduler(listOf(SpawnEvent("fast", 0f), SpawnEvent("tank", 0f))),
             lives = BaseLives(3),
             gold = GoldWallet(0),
+            slots = BuildSlotGrid(emptyList()),
+            route = testRoute(),
+            startingLives = 3,
             callbacks = object : DefenseLoop.Callbacks {
                 override fun onVictory(result: DefenseLoop.Result) {}
                 override fun onDefeat(result: DefenseLoop.Result) {}
