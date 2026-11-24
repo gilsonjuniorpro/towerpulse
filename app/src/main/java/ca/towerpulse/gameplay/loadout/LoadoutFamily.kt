@@ -10,4 +10,5 @@ enum class LoadoutFamily(
 ) {
     AEGIS("aegis", "Aegis", TowerKind.KINETIC),
     FROST("frost", "Frost", TowerKind.SLOW),
+    BREACH("breach", "Breach", TowerKind.SPLASH),
 }
