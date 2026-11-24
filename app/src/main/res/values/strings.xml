@@ -2,4 +2,9 @@
 <resources>
     <string name="app_name">Tower Pulse</string>
     <string name="bootstrap_tagline">Sci-fi industrial defense · Pulse engine</string>
+    <string name="menu_play">PLAY</string>
+    <string name="menu_how_to">HOW TO PLAY</string>
+    <string name="menu_back">BACK</string>
+    <string name="menu_levels_title">SECTORS</string>
+    <string name="menu_locked">LOCKED</string>
 </resources>
