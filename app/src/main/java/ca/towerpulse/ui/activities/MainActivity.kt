@@ -5,48 +5,79 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
+import ca.towerpulse.TowerPulseApp
+import ca.towerpulse.data.ProgressSnapshot
 import ca.towerpulse.match.PulseDefenseActivity
 import ca.towerpulse.ui.menu.AppDestination
 import ca.towerpulse.ui.menu.LevelCatalog
 import ca.towerpulse.ui.menu.LevelSelectScreen
 import ca.towerpulse.ui.menu.StartScreen
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Compose shell: Start → Level Select → Pulse match host.
- * Landscape is locked in the manifest.
+ * Progress (unlocks/stars/credits) is loaded from Room and refreshed after matches.
  */
 class MainActivity : ComponentActivity() {
+    private val progress get() = (application as TowerPulseApp).progress
+
+    private var destination by mutableStateOf<AppDestination>(AppDestination.Start)
+    private var snapshot by mutableStateOf(ProgressSnapshot(0, 1, emptyMap()))
+
+    private val matchLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val data = result.data ?: return@registerForActivityResult
+            val levelId = data.getIntExtra(PulseDefenseActivity.EXTRA_LEVEL, 1)
+            val victory = data.getBooleanExtra(PulseDefenseActivity.EXTRA_VICTORY, false)
+            val stars = data.getIntExtra(PulseDefenseActivity.EXTRA_STARS, 0)
+            val credits = data.getIntExtra(PulseDefenseActivity.EXTRA_CREDITS, 0)
+            lifecycleScope.launch {
+                if (victory) {
+                    withContext(Dispatchers.IO) {
+                        progress.recordVictory(levelId, stars, credits)
+                    }
+                }
+                reloadProgress()
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        lifecycleScope.launch { reloadProgress() }
         setContent {
             MaterialTheme {
-                var destination by remember { mutableStateOf<AppDestination>(AppDestination.Start) }
                 when (destination) {
                     AppDestination.Start -> StartScreen(
                         onPlay = { destination = AppDestination.LevelSelect },
                     )
                     AppDestination.LevelSelect -> LevelSelectScreen(
-                        levels = LevelCatalog.cards(highestUnlocked = 3),
+                        levels = LevelCatalog.cards(
+                            highestUnlocked = snapshot.highestUnlocked,
+                            starsByLevel = snapshot.starsByLevel,
+                        ),
                         onBack = { destination = AppDestination.Start },
-                        onSelect = { levelId -> launchMatch(levelId) },
+                        onSelect = { levelId ->
+                            matchLauncher.launch(
+                                Intent(this@MainActivity, PulseDefenseActivity::class.java)
+                                    .putExtra(PulseDefenseActivity.EXTRA_LEVEL, levelId),
+                            )
+                        },
                     )
                 }
             }
         }
     }
 
-    private fun launchMatch(levelId: Int) {
-        startActivity(
-            Intent(this, PulseDefenseActivity::class.java).putExtra(
-                PulseDefenseActivity.EXTRA_LEVEL,
-                levelId,
-            ),
-        )
+    private suspend fun reloadProgress() {
+        snapshot = withContext(Dispatchers.IO) { progress.snapshot() }
     }
 }
