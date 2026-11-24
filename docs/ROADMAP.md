@@ -62,7 +62,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 039 | Add enemy move-along-path stepper | done |
 | 040 | Leak enemy to base decrements lives | done |
 | 041 | Wave clear when queue empty and spawns done | done |
-| 042 | Win when all waves cleared with lives > 0 | todo |
+| 042 | Win when all waves cleared with lives > 0 | done |
 | 043 | Add match speed x1 / x2 multiplier | done |
 | 044 | Pause freezes sim, not Compose menus | done |
 | 045 | Unit-test pause does not mutate gold/lives | done |
