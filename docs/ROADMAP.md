@@ -82,7 +82,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 054 | Targeting: closest | done |
 | 055 | Targeting: first / last on path | done |
 | 056 | Targeting: strongest | done |
-| 057 | Unit-test targeting modes | todo |
+| 057 | Unit-test targeting modes | done |
 | 058 | Projectile pool (`RecyclePool`) | todo |
 | 059 | Unit-test projectile recycle | todo |
 | 060 | Kinetic fire + hit damage | todo |
