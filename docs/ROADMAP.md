@@ -126,7 +126,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 093 | Enemy glyph atlas (readable silhouettes) | todo |
 | 094 | Biome 1 tile set (hero sector polish) | todo |
 | 095 | Biome 2–5 tile sets (same language) | todo |
-| 096 | Sector / biome catalog (5 sectors) | todo |
+| 096 | Sector / biome catalog (5 sectors) | done |
 | 097 | Levels 1–3 catalog (sector 1) | todo |
 | 098 | Levels 4–6 catalog (sector 2) | todo |
 | 099 | Levels 7–9 catalog (sector 3) | todo |
