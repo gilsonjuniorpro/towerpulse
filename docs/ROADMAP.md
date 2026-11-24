@@ -132,7 +132,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 099 | Levels 7–9 catalog (sector 3) | done |
 | 100 | Levels 10–12 catalog (sector 4) | done |
 | 101 | Levels 13–15 catalog (sector 5) | done |
-| 102 | Unit-test 15 levels present + wave counts | todo |
+| 102 | Unit-test 15 levels present + wave counts | done |
 | 103 | TMX map for level 1 (hero) | todo |
 | 104 | TMX maps levels 2–3 | todo |
 | 105 | TMX maps levels 4–6 | todo |
