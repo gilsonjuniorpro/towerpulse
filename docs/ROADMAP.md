@@ -53,8 +53,8 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 030 | Add gold wallet (earn / spend rules) | done |
 | 031 | Unit-test insufficient gold rejects buy | done |
 | 032 | Add sell / refund rule | todo |
-| 033 | Add `DefenseLoop` stub on GL thread | todo |
-| 034 | Add `PulseDefenseActivity` boot (letterbox 800×480) | todo |
+| 033 | Add `DefenseLoop` stub on GL thread | done |
+| 034 | Add `PulseDefenseActivity` boot (letterbox 800×480) | done |
 | 035 | Load empty TileMap stage for sector 1 fixture | todo |
 | 036 | Place tower on valid slot only | todo |
 | 037 | Reject invalid / occupied slot | todo |
@@ -63,9 +63,9 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 040 | Leak enemy to base decrements lives | todo |
 | 041 | Wave clear when queue empty and spawns done | todo |
 | 042 | Win when all waves cleared with lives > 0 | todo |
-| 043 | Add match speed x1 / x2 multiplier | todo |
-| 044 | Pause freezes sim, not Compose menus | todo |
-| 045 | Unit-test pause does not mutate gold/lives | todo |
+| 043 | Add match speed x1 / x2 multiplier | done |
+| 044 | Pause freezes sim, not Compose menus | done |
+| 045 | Unit-test pause does not mutate gold/lives | done |
 | 046 | HUD overlay chrome: gold, lives, wave | todo |
 | 047 | HUD next-wave + speed + pause hotspots | todo |
 | 048 | Letterbox-safe overlay hit-test regression | todo |
