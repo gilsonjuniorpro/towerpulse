@@ -180,14 +180,28 @@ class PulseDefenseActivity : PulseActivity() {
                 override fun onVictory(result: DefenseLoop.Result) {
                     runOnUiThread {
                         hudHint.text = "VICTORY ★${result.stars} +${result.credits}"
-                        setResult(RESULT_OK)
+                        setResult(
+                            RESULT_OK,
+                            intent.putExtra(EXTRA_VICTORY, true)
+                                .putExtra(EXTRA_STARS, result.stars)
+                                .putExtra(EXTRA_CREDITS, result.credits)
+                                .putExtra(EXTRA_LEVEL, level),
+                        )
+                        hudHint.postDelayed({ finish() }, 1600L)
                     }
                 }
 
                 override fun onDefeat(result: DefenseLoop.Result) {
                     runOnUiThread {
                         hudHint.text = "DEFEAT"
-                        setResult(RESULT_CANCELED)
+                        setResult(
+                            RESULT_CANCELED,
+                            intent.putExtra(EXTRA_VICTORY, false)
+                                .putExtra(EXTRA_STARS, 0)
+                                .putExtra(EXTRA_CREDITS, 0)
+                                .putExtra(EXTRA_LEVEL, level),
+                        )
+                        hudHint.postDelayed({ finish() }, 1600L)
                     }
                 }
             },
@@ -285,5 +299,8 @@ class PulseDefenseActivity : PulseActivity() {
 
     companion object {
         const val EXTRA_LEVEL = "level"
+        const val EXTRA_VICTORY = "victory"
+        const val EXTRA_STARS = "stars"
+        const val EXTRA_CREDITS = "credits"
     }
 }
