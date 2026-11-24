@@ -85,7 +85,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 057 | Unit-test targeting modes | done |
 | 058 | Projectile pool (`RecyclePool`) | done |
 | 059 | Unit-test projectile recycle | done |
-| 060 | Kinetic fire + hit damage | todo |
+| 060 | Kinetic fire + hit damage | done |
 | 061 | Slow tower applies move multiplier | todo |
 | 062 | Splash tower AoE damage | todo |
 | 063 | Unit-test splash radius damage | todo |
