@@ -101,7 +101,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 073 | Sell tower refunds partial gold | done |
 | 074 | Unit-test economy buy/upgrade/sell | done |
 | 075 | Tower silhouette atlas frames (kinetic) | done |
-| 076 | Tower silhouette atlas frames (slow) | todo |
+| 076 | Tower silhouette atlas frames (slow) | done |
 | 077 | Tower silhouette atlas frames (splash) | todo |
 | 078 | Special family A loadout hook | done |
 | 079 | Special family B loadout hook | done |
