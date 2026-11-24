@@ -2,6 +2,7 @@ package ca.towerpulse.match
 
 import ca.towerpulse.gameplay.economy.BaseLives
 import ca.towerpulse.gameplay.economy.GoldWallet
+import ca.towerpulse.gameplay.grid.BuildSlotGrid
 import ca.towerpulse.gameplay.wave.SpawnEvent
 import ca.towerpulse.gameplay.wave.SpawnScheduler
 import ca.towerpulse.gameplay.wave.WaveClock
@@ -24,6 +25,7 @@ class DefenseLoop(
     private val scheduler: SpawnScheduler,
     private val lives: BaseLives,
     private val gold: GoldWallet,
+    private val slots: BuildSlotGrid = BuildSlotGrid(emptyList()),
     private val callbacks: Callbacks,
 ) : Updatable {
     /** Released spawn events this match (for tests / HUD). */
@@ -36,6 +38,29 @@ class DefenseLoop(
     /** True after victory or defeat is reported. */
     var isFinished: Boolean = false
         private set
+
+
+    private val towerSlots = linkedSetOf<String>()
+
+    /** Slot ids that currently hold a tower. */
+    val placedTowers: Set<String> get() = towerSlots.toSet()
+
+    /**
+     * Places a tower on [slotId] if free and [cost] is affordable.
+     *
+     * @return false when invalid, occupied, or insufficient gold
+     */
+    fun tryPlaceTower(slotId: String, cost: Int): Boolean {
+        if (isFinished) return false
+        if (!slots.canPlace(slotId)) return false
+        if (!gold.trySpend(cost)) return false
+        if (!slots.place(slotId)) {
+            gold.refund(cost)
+            return false
+        }
+        towerSlots += slotId
+        return true
+    }
 
     /** Snapshot for HUD / tests. */
     val goldBalance: Int get() = gold.balance
