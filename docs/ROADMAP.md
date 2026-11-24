@@ -91,7 +91,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 063 | Unit-test splash radius damage | done |
 | 064 | Range check before fire | done |
 | 065 | Fire cooldown / rate | done |
-| 066 | Muzzle flash FX batch | todo |
+| 066 | Muzzle flash FX batch | done |
 | 067 | Impact spark FX batch | todo |
 | 068 | PointLight muzzle accent | todo |
 | 069 | Tower idle / attack visual states | todo |
