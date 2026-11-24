@@ -49,9 +49,9 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 026 | Add wave clock (FixedStep 60 tick source) | done |
 | 027 | Add spawn scheduler (timing, queue size) | done |
 | 028 | Unit-test spawn timing with fixed seed | done |
-| 029 | Add base lives model + lose when 0 | todo |
-| 030 | Add gold wallet (earn / spend rules) | todo |
-| 031 | Unit-test insufficient gold rejects buy | todo |
+| 029 | Add base lives model + lose when 0 | done |
+| 030 | Add gold wallet (earn / spend rules) | done |
+| 031 | Unit-test insufficient gold rejects buy | done |
 | 032 | Add sell / refund rule | todo |
 | 033 | Add `DefenseLoop` stub on GL thread | todo |
 | 034 | Add `PulseDefenseActivity` boot (letterbox 800×480) | todo |
