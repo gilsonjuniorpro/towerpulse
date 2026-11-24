@@ -81,7 +81,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 053 | Tower instance + upgrade rank fields | done |
 | 054 | Targeting: closest | done |
 | 055 | Targeting: first / last on path | done |
-| 056 | Targeting: strongest | todo |
+| 056 | Targeting: strongest | done |
 | 057 | Unit-test targeting modes | todo |
 | 058 | Projectile pool (`RecyclePool`) | todo |
 | 059 | Unit-test projectile recycle | todo |
