@@ -106,7 +106,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 078 | Special family A loadout hook | done |
 | 079 | Special family B loadout hook | done |
 | 080 | Special family C loadout hook | done |
-| 081 | CollisionWorld projectile ↔ enemy | todo |
+| 081 | CollisionWorld projectile ↔ enemy | done |
 | 082 | Pool enemy recycle on death | done |
 | 083 | Death dissolve FX | done |
 | 084 | Build SFX via Mixer | done |
