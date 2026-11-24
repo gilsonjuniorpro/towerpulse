@@ -59,7 +59,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 036 | Place tower on valid slot only | done |
 | 037 | Reject invalid / occupied slot | done |
 | 038 | Unit-test slot occupancy | done |
-| 039 | Add enemy move-along-path stepper | todo |
+| 039 | Add enemy move-along-path stepper | done |
 | 040 | Leak enemy to base decrements lives | todo |
 | 041 | Wave clear when queue empty and spawns done | todo |
 | 042 | Win when all waves cleared with lives > 0 | todo |
