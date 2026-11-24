@@ -7,4 +7,9 @@
     <string name="menu_back">BACK</string>
     <string name="menu_levels_title">SECTORS</string>
     <string name="menu_locked">LOCKED</string>
+    <string name="menu_credits">CREDITS %1$d</string>
+    <string name="howto_step_place">Pick a tower on the bottom bar, then tap a pad to build.</string>
+    <string name="howto_step_kinds">Kinetic hits armor hard; Slow freezes packs; Splash clears swarms.</string>
+    <string name="howto_step_leak">Stop leaks — each enemy that reaches the base costs a life.</string>
+    <string name="howto_step_stars">Clear the wave with lives left for stars, credits, and unlocks.</string>
 </resources>

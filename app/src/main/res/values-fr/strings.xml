@@ -7,4 +7,9 @@
     <string name="menu_back">RETOUR</string>
     <string name="menu_levels_title">SECTEURS</string>
     <string name="menu_locked">VERROUILLÉ</string>
+    <string name="menu_credits">CRÉDITS %1$d</string>
+    <string name="howto_step_place">Choisissez une tour en bas, puis touchez un pad pour construire.</string>
+    <string name="howto_step_kinds">Kinetic perce l’armure ; Slow gèle les packs ; Splash nettoie les swarms.</string>
+    <string name="howto_step_leak">Stoppez les fuites — chaque ennemi à la base coûte une vie.</string>
+    <string name="howto_step_stars">Terminez la vague avec des vies pour étoiles, crédits et déblocages.</string>
 </resources>

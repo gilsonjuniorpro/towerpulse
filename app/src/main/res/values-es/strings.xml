@@ -7,4 +7,9 @@
     <string name="menu_back">ATRÁS</string>
     <string name="menu_levels_title">SECTORES</string>
     <string name="menu_locked">BLOQUEADO</string>
+    <string name="menu_credits">CRÉDITOS %1$d</string>
+    <string name="howto_step_place">Elige una torre abajo y toca un pad para construir.</string>
+    <string name="howto_step_kinds">Kinetic perfora armadura; Slow congela packs; Splash limpia swarms.</string>
+    <string name="howto_step_leak">Evita fugas — cada enemigo en la base cuesta una vida.</string>
+    <string name="howto_step_stars">Limpia la oleada con vidas para estrellas, créditos y desbloqueos.</string>
 </resources>

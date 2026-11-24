@@ -6,4 +6,5 @@ package ca.towerpulse.ui.menu
 sealed class AppDestination {
     data object Start : AppDestination()
     data object LevelSelect : AppDestination()
+    data object HowToPlay : AppDestination()
 }

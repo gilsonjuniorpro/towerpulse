@@ -15,6 +15,7 @@ import ca.towerpulse.TowerPulseApp
 import ca.towerpulse.data.ProgressSnapshot
 import ca.towerpulse.match.PulseDefenseActivity
 import ca.towerpulse.ui.menu.AppDestination
+import ca.towerpulse.ui.menu.HowToPlayScreen
 import ca.towerpulse.ui.menu.LevelCatalog
 import ca.towerpulse.ui.menu.LevelSelectScreen
 import ca.towerpulse.ui.menu.StartScreen
@@ -57,13 +58,16 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 when (destination) {
                     AppDestination.Start -> StartScreen(
+                        credits = snapshot.credits,
                         onPlay = { destination = AppDestination.LevelSelect },
+                        onHowTo = { destination = AppDestination.HowToPlay },
                     )
                     AppDestination.LevelSelect -> LevelSelectScreen(
                         levels = LevelCatalog.cards(
                             highestUnlocked = snapshot.highestUnlocked,
                             starsByLevel = snapshot.starsByLevel,
                         ),
+                        credits = snapshot.credits,
                         onBack = { destination = AppDestination.Start },
                         onSelect = { levelId ->
                             matchLauncher.launch(
@@ -71,6 +75,9 @@ class MainActivity : ComponentActivity() {
                                     .putExtra(PulseDefenseActivity.EXTRA_LEVEL, levelId),
                             )
                         },
+                    )
+                    AppDestination.HowToPlay -> HowToPlayScreen(
+                        onBack = { destination = AppDestination.Start },
                     )
                 }
             }

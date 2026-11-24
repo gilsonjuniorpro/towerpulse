@@ -26,6 +26,7 @@ import ca.towerpulse.R
 
 @Composable
 fun StartScreen(
+    credits: Int = 0,
     onPlay: () -> Unit,
     onHowTo: () -> Unit = {},
 ) {
@@ -35,6 +36,15 @@ fun StartScreen(
             .background(TowerPulseTheme.Backdrop),
         contentAlignment = Alignment.Center,
     ) {
+        Text(
+            text = stringResource(R.string.menu_credits, credits),
+            color = TowerPulseTheme.Amber,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 13.sp,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(20.dp),
+        )
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,

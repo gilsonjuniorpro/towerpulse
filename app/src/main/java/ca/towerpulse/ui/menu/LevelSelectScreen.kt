@@ -33,6 +33,7 @@ import ca.towerpulse.R
 @Composable
 fun LevelSelectScreen(
     levels: List<LevelCard>,
+    credits: Int = 0,
     onBack: () -> Unit,
     onSelect: (Int) -> Unit,
 ) {
@@ -61,7 +62,12 @@ fun LevelSelectScreen(
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Monospace,
             )
-            Spacer(Modifier.height(1.dp))
+            Text(
+                text = stringResource(R.string.menu_credits, credits),
+                color = TowerPulseTheme.Amber,
+                fontFamily = FontFamily.Monospace,
+                fontSize = 12.sp,
+            )
         }
         Spacer(Modifier.height(8.dp))
         LazyVerticalGrid(
