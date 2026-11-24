@@ -2,9 +2,12 @@ package ca.towerpulse.match
 
 import android.graphics.Color as AndroidColor
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
+import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -15,6 +18,7 @@ import ca.towerpulse.gameplay.wave.SpawnEvent
 import ca.towerpulse.gameplay.wave.SpawnScheduler
 import ca.towerpulse.gameplay.wave.WaveClock
 import ca.towerpulse.pulse.Pulse
+import ca.towerpulse.pulse.Updatable
 import ca.towerpulse.pulse.android.PulseActivity
 import ca.towerpulse.pulse.android.PulseView
 import ca.towerpulse.pulse.config.Layout
@@ -24,32 +28,32 @@ import ca.towerpulse.pulse.input.BoundingBoxHotspot
 import ca.towerpulse.pulse.input.Pointer
 import ca.towerpulse.pulse.loop.FixedStep
 import ca.towerpulse.pulse.math.BoundingBox
-import ca.towerpulse.pulse.math.RgbaColor
 import ca.towerpulse.pulse.view.Camera
-import ca.towerpulse.pulse.world.Rectangle
 import ca.towerpulse.pulse.world.Stage
 
 /**
  * Playable Pulse host for tower defense matches.
  *
- * Letterboxed 800×480, FixedStep 60, palette to pick tower kind, tap pads to build.
+ * Letterboxed 800×480, FixedStep 60. [BattlefieldRenderer] draws the playfield; a floating
+ * native HUD (stat pills, round controls, tower cards, result sheet) sits on top.
  */
 class PulseDefenseActivity : PulseActivity() {
     private lateinit var loop: DefenseLoop
     private lateinit var stage: Stage
+    private lateinit var renderer: BattlefieldRenderer
+    private lateinit var root: FrameLayout
     private lateinit var hudGold: TextView
     private lateinit var hudLives: TextView
     private lateinit var hudWave: TextView
     private lateinit var hudHint: TextView
     private lateinit var btnPause: TextView
     private lateinit var btnSpeed: TextView
-    private val paletteButtons = LinkedHashMap<TowerKind, TextView>()
-    private val enemyNodes = HashMap<String, Rectangle>()
-    private val towerNodes = HashMap<String, Rectangle>()
-    private val shotNodes = ArrayList<Rectangle>()
+    private val paletteCards = LinkedHashMap<TowerKind, LinearLayout>()
     private var selectedKind: TowerKind = TowerKind.KINETIC
     private var paused = false
     private var speed = 1f
+    private var lastHud: HudSnapshot? = null
+    private var resultShown = false
 
     override fun onBoot(): Pulse =
         Pulse(
@@ -64,107 +68,215 @@ class PulseDefenseActivity : PulseActivity() {
             ),
         )
 
+    // ---- native HUD ----------------------------------------------------------------------
+
     override fun wrapContent(surface: PulseView): View {
-        val root = FrameLayout(this)
-        root.addView(
-            surface,
-            FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT,
-            ),
-        )
-        val hud = LinearLayout(this).apply {
+        root = FrameLayout(this).apply { setBackgroundColor(Palette.Ink.argb) }
+        root.addView(surface, matchParent())
+
+        // Top bar: stats left, hint center, controls right. Fades into the playfield.
+        val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(10), dp(14), dp(10))
-            setBackgroundColor(0xE6080D18.toInt())
+            setPadding(dp(16), dp(10), dp(16), dp(18))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xE6070A14.toInt(), 0x00070A14),
+            )
         }
-        hudGold = metricChip("GOLD 0", "#FFB020")
-        hudLives = metricChip("LIVES 20", "#FF4D6A")
-        hudWave = metricChip("WAVE 1", "#3DDCFF")
-        hudHint = hudLabel("TAP PADS · KINETIC").apply {
-            setTextColor(AndroidColor.parseColor("#9BB0C9"))
+        hudGold = statPill(top, "◆", Palette.Amber.argb)
+        top.addView(gap(8))
+        hudLives = statPill(top, "\u2665\uFE0E", Palette.Danger.argb)
+        top.addView(gap(8))
+        hudWave = statPill(top, "≋", Palette.Cyan.argb)
+        top.addView(flex())
+        hudHint = TextView(this).apply {
+            setTextColor(0xB39BB0C9.toInt())
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            letterSpacing = 0.04f
         }
-        btnPause = actionChip("PAUSE") { togglePause() }
-        btnSpeed = actionChip("1x") { cycleSpeed() }
-        hud.addView(hudGold)
-        hud.addView(chipGap())
-        hud.addView(hudLives)
-        hud.addView(chipGap())
-        hud.addView(hudWave)
-        hud.addView(space())
-        hud.addView(hudHint)
-        hud.addView(chipGap())
-        hud.addView(btnPause)
-        hud.addView(chipGap())
-        hud.addView(btnSpeed)
-        root.addView(
-            hud,
-            FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT,
-                Gravity.TOP,
-            ),
-        )
+        top.addView(hudHint)
+        top.addView(flex())
+        btnSpeed = roundButton("1×") { cycleSpeed() }
+        top.addView(btnSpeed)
+        top.addView(gap(8))
+        btnPause = roundButton("❚❚") { togglePause() }
+        top.addView(btnPause)
+        root.addView(top, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
 
-        val palette = LinearLayout(this).apply {
+        // Bottom dock: tower cards.
+        val dockWrap = FrameLayout(this).apply {
+            setPadding(0, dp(18), 0, dp(12))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.BOTTOM_TOP,
+                intArrayOf(0xE6070A14.toInt(), 0x00070A14),
+            )
+        }
+        val dock = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(14), dp(12), dp(14), dp(14))
-            setBackgroundColor(0xF0080D18.toInt())
             gravity = Gravity.CENTER
+            setPadding(dp(8), dp(6), dp(8), dp(6))
+            background = glass(radius = 22f)
         }
-        for (kind in TowerKind.entries) {
-            val chip = actionChip("${kind.displayName.uppercase()}  ·  ${kind.cost}") {
-                selectedKind = kind
-                refreshPalette()
-                hudHint.text = "TAP PADS · ${kind.displayName.uppercase()}"
-            }
-            paletteButtons[kind] = chip
-            palette.addView(chip)
-            palette.addView(chipGap())
+        TowerKind.entries.forEachIndexed { index, kind ->
+            if (index > 0) dock.addView(gap(6))
+            val card = towerCard(kind)
+            paletteCards[kind] = card
+            dock.addView(card)
         }
-        refreshPalette()
-        root.addView(
-            palette,
-            FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM,
-            ),
-        )
+        dockWrap.addView(dock, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_HORIZONTAL))
+        root.addView(dockWrap, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
+        // Keep HUD clear of system bars / gesture area / cutouts.
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            val bars = androidx.core.view.WindowInsetsCompat.toWindowInsetsCompat(insets)
+                .getInsets(
+                    androidx.core.view.WindowInsetsCompat.Type.systemBars() or
+                        androidx.core.view.WindowInsetsCompat.Type.displayCutout(),
+                )
+            top.setPadding(dp(16) + bars.left, dp(10) + bars.top, dp(16) + bars.right, dp(18))
+            dockWrap.setPadding(0, dp(18), 0, dp(12) + bars.bottom)
+            insets
+        }
+
+        updateHint()
+        refreshPalette(force = true)
         return root
     }
 
+    private fun statPill(parent: LinearLayout, glyph: String, accent: Int): TextView {
+        val pill = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(6), dp(5), dp(14), dp(5))
+            background = glass(radius = 999f)
+        }
+        val badge = TextView(this).apply {
+            text = glyph
+            gravity = Gravity.CENTER
+            setTextColor(accent)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(withAlpha(accent, 0x2E))
+            }
+        }
+        pill.addView(badge, LinearLayout.LayoutParams(dp(24), dp(24)))
+        pill.addView(gap(8))
+        val value = TextView(this).apply {
+            setTextColor(AndroidColor.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            fontFeatureSettings = "tnum"
+        }
+        pill.addView(value)
+        parent.addView(pill)
+        return value
+    }
+
+    private fun roundButton(label: String, onClick: () -> Unit): TextView =
+        TextView(this).apply {
+            text = label
+            gravity = Gravity.CENTER
+            setTextColor(AndroidColor.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            background = glass(radius = 999f)
+            layoutParams = LinearLayout.LayoutParams(dp(40), dp(40))
+            pressable(this)
+            setOnClickListener { onClick() }
+        }
+
+    private fun towerCard(kind: TowerKind): LinearLayout {
+        val accent = Palette.tower(kind).argb
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(8), dp(7), dp(14), dp(7))
+            val dot = View(context).apply {
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(accent)
+                    setStroke(dp(3), withAlpha(accent, 0x55))
+                }
+            }
+            addView(dot, LinearLayout.LayoutParams(dp(22), dp(22)))
+            addView(gap(10))
+            val texts = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+            texts.addView(
+                TextView(context).apply {
+                    text = kind.displayName
+                    setTextColor(AndroidColor.WHITE)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                    typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                },
+            )
+            texts.addView(
+                TextView(context).apply {
+                    text = "◆ ${kind.cost}"
+                    setTextColor(Palette.Amber.argb)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+                    typeface = Typeface.create("sans-serif", Typeface.BOLD)
+                    fontFeatureSettings = "tnum"
+                },
+            )
+            addView(texts)
+            pressable(this)
+            setOnClickListener {
+                selectedKind = kind
+                if (::renderer.isInitialized) renderer.selectedKind = kind
+                refreshPalette(force = true)
+                updateHint()
+            }
+        }
+    }
+
+    private fun refreshPalette(force: Boolean = false) {
+        val gold = if (::loop.isInitialized) loop.goldBalance else Int.MAX_VALUE
+        for ((kind, card) in paletteCards) {
+            val selected = kind == selectedKind
+            val affordable = gold >= kind.cost
+            val targetAlpha = if (affordable) 1f else 0.42f
+            if (!force && card.alpha == targetAlpha && card.isSelected == selected) continue
+            card.isSelected = selected
+            card.alpha = targetAlpha
+            val accent = Palette.tower(kind).argb
+            card.background = GradientDrawable().apply {
+                cornerRadius = dp(16).toFloat()
+                if (selected) {
+                    setColor(withAlpha(accent, 0x26))
+                    setStroke(dp(1), withAlpha(accent, 0xCC))
+                } else {
+                    setColor(0x00000000)
+                    setStroke(dp(1), 0x00000000)
+                }
+            }
+        }
+    }
+
+    private fun updateHint() {
+        if (resultShown || !::hudHint.isInitialized) return
+        hudHint.text = when {
+            paused -> "Paused"
+            else -> "Tap a pad to build ${selectedKind.displayName}"
+        }
+    }
+
+    // ---- stage ---------------------------------------------------------------------------
+
     override fun onStage(): Stage {
         stage = Stage()
-        // Playfield ink
-        stage += Rectangle(
-            DefensePlayfield.WIDTH,
-            DefensePlayfield.HEIGHT,
-            RgbaColor(0.04f, 0.07f, 0.12f, 1f),
-        )
-        // Path ribbon
         val route = MatchBattlefield.route()
-        for (i in 0 until route.waypoints.lastIndex) {
-            val a = route.waypoints[i]
-            val b = route.waypoints[i + 1]
-            val midX = (a.x + b.x) * 0.5f
-            val midY = (a.y + b.y) * 0.5f
-            val w = kotlin.math.hypot(b.x - a.x, b.y - a.y).coerceAtLeast(24f)
-            val ribbon = Rectangle(w, 28f, RgbaColor(0.12f, 0.18f, 0.28f, 1f))
-            ribbon.setPosition(midX - w * 0.5f, midY - 14f)
-            stage += ribbon
-        }
-        // Base portal
-        val base = Rectangle(36f, 72f, RgbaColor(1f, 0.69f, 0.13f, 1f))
-        base.setPosition(MatchBattlefield.BASE_X - 18f, MatchBattlefield.PATH_Y - 36f)
-        stage += base
-
         val slots = MatchBattlefield.slots()
+        renderer = BattlefieldRenderer(
+            route = route,
+            slots = slots.all,
+            baseX = MatchBattlefield.BASE_X,
+            baseY = MatchBattlefield.PATH_Y,
+        ).also { it.selectedKind = selectedKind }
+        stage += renderer
+
         for (slot in slots.all) {
-            val pad = Rectangle(slot.width, slot.height, RgbaColor(0.18f, 0.28f, 0.38f, 1f))
-            pad.setPosition(slot.worldX, slot.worldY)
-            stage += pad
             stage.addHotspot(
                 BoundingBoxHotspot(
                     BoundingBox(slot.worldX, slot.worldY, slot.width, slot.height),
@@ -180,12 +292,11 @@ class PulseDefenseActivity : PulseActivity() {
         }
 
         val level = intent?.getIntExtra(EXTRA_LEVEL, 1) ?: 1
-        val schedule = levelSchedule(level)
         val clock = WaveClock(DefensePlayfield.TICKS_PER_SECOND)
         val startingLives = 20
         loop = DefenseLoop(
             clock = clock,
-            scheduler = SpawnScheduler(schedule),
+            scheduler = SpawnScheduler(levelSchedule(level)),
             lives = BaseLives(startingLives),
             gold = GoldWallet(150),
             slots = slots,
@@ -193,33 +304,25 @@ class PulseDefenseActivity : PulseActivity() {
             startingLives = startingLives,
             totalWaves = 1,
             callbacks = object : DefenseLoop.Callbacks {
-                override fun onEnemySpawned(enemy: DefenseLoop.LiveEnemy) {
-                    val node = Rectangle(22f, 22f, colorFor(enemy.kind.id))
-                    node.setPosition(enemy.follower.posX - 11f, enemy.follower.posY - 11f)
-                    enemyNodes[enemy.id] = node
-                    stage += node
-                }
-
                 override fun onEnemyKilled(enemy: DefenseLoop.LiveEnemy) {
-                    enemyNodes.remove(enemy.id)?.let { stage.detach(it) }
+                    renderer.onEnemyKilled(enemy)
                 }
 
                 override fun onEnemyLeaked(enemy: DefenseLoop.LiveEnemy) {
-                    enemyNodes.remove(enemy.id)?.let { stage.detach(it) }
+                    renderer.onEnemyLeaked()
                 }
 
                 override fun onTowerPlaced(slotId: String, kind: TowerKind) {
                     val slot = slots.slot(slotId) ?: return
-                    val node = Rectangle(36f, 36f, colorForTower(kind))
-                    node.setPosition(slot.centerX - 18f, slot.centerY - 18f)
-                    towerNodes[slotId] = node
-                    stage += node
-                    refreshHud()
+                    renderer.onTowerPlaced(slotId, kind, slot.centerX, slot.centerY)
+                }
+
+                override fun onTowerFired(tower: DefenseLoop.LiveTower) {
+                    renderer.onTowerFired(tower.slotId)
                 }
 
                 override fun onVictory(result: DefenseLoop.Result) {
                     runOnUiThread {
-                        hudHint.text = "VICTORY ★${result.stars} +${result.credits}"
                         setResult(
                             RESULT_OK,
                             intent.putExtra(EXTRA_VICTORY, true)
@@ -227,13 +330,12 @@ class PulseDefenseActivity : PulseActivity() {
                                 .putExtra(EXTRA_CREDITS, result.credits)
                                 .putExtra(EXTRA_LEVEL, level),
                         )
-                        hudHint.postDelayed({ finish() }, 1600L)
+                        showResult(result, level)
                     }
                 }
 
                 override fun onDefeat(result: DefenseLoop.Result) {
                     runOnUiThread {
-                        hudHint.text = "DEFEAT"
                         setResult(
                             RESULT_CANCELED,
                             intent.putExtra(EXTRA_VICTORY, false)
@@ -241,61 +343,36 @@ class PulseDefenseActivity : PulseActivity() {
                                 .putExtra(EXTRA_CREDITS, 0)
                                 .putExtra(EXTRA_LEVEL, level),
                         )
-                        hudHint.postDelayed({ finish() }, 1600L)
+                        showResult(result, level)
                     }
                 }
             },
         )
-        pulse.addSystem(
-            ca.towerpulse.pulse.Updatable {
-                syncVisuals()
-                runOnUiThread { refreshHud() }
-            },
-        )
+        renderer.loop = loop
+        pulse.addSystem(Updatable { runOnUiThread { refreshHud() } })
         pulse.addSystem(loop)
         return stage
     }
 
-    private fun syncVisuals() {
-        if (!::loop.isInitialized) return
-        for (enemy in loop.enemySnapshot) {
-            enemyNodes[enemy.id]?.setPosition(enemy.follower.posX - 11f, enemy.follower.posY - 11f)
-        }
-        // Clear stale enemy nodes
-        val liveIds = loop.enemySnapshot.map { it.id }.toSet()
-        val stale = enemyNodes.keys.filter { it !in liveIds }
-        for (id in stale) {
-            enemyNodes.remove(id)?.let { stage.detach(it) }
-        }
-        // Shots: rebuild simple markers
-        for (node in shotNodes) stage.detach(node)
-        shotNodes.clear()
-        for (shot in loop.shotSnapshot) {
-            val node = Rectangle(8f, 8f, RgbaColor(0.24f, 0.86f, 1f, 1f))
-            node.setPosition(shot.x - 4f, shot.y - 4f)
-            shotNodes += node
-            stage += node
-        }
-    }
-
     private fun refreshHud() {
         if (!::loop.isInitialized) return
-        val h = loop.hud
-        hudGold.text = "GOLD ${h.gold}"
-        hudLives.text = "LIVES ${h.lives}"
-        hudWave.text = "WAVE ${h.waveIndex}/${h.waveCount}"
-        if (::btnPause.isInitialized) {
-            btnPause.text = if (paused) "RESUME" else "PAUSE"
-        }
-        if (::btnSpeed.isInitialized) {
-            btnSpeed.text = "${speed.toInt()}x"
-        }
+        val h = loop.hud.copy(speed = speed, paused = paused)
+        if (h == lastHud) return
+        lastHud = h
+        hudGold.text = h.gold.toString()
+        hudLives.text = h.lives.toString()
+        hudWave.text = "${h.waveIndex}/${h.waveCount}"
+        btnPause.text = if (paused) "▶" else "❚❚"
+        btnSpeed.text = "${speed.toInt()}×"
+        btnSpeed.setTextColor(if (speed > 1f) Palette.Cyan.argb else AndroidColor.WHITE)
+        refreshPalette()
     }
 
     private fun togglePause() {
         if (!::loop.isInitialized || loop.isFinished) return
         paused = !paused
         loop.setPaused(paused)
+        updateHint()
         refreshHud()
     }
 
@@ -310,35 +387,162 @@ class PulseDefenseActivity : PulseActivity() {
         refreshHud()
     }
 
-    private fun refreshPalette() {
-        for ((kind, chip) in paletteButtons) {
-            val selected = kind == selectedKind
-            chip.setBackgroundColor(if (selected) 0xFF163447.toInt() else 0xFF101A2C.toInt())
-            chip.setTextColor(
-                AndroidColor.parseColor(if (selected) "#3DDCFF" else "#9BB0C9"),
-            )
-            chip.alpha = if (selected) 1f else 0.82f
+    // ---- result sheet --------------------------------------------------------------------
+
+    private fun showResult(result: DefenseLoop.Result, level: Int) {
+        if (resultShown) return
+        resultShown = true
+        hudHint.text = ""
+        val accent = if (result.victory) Palette.Cyan.argb else Palette.Danger.argb
+
+        val scrim = FrameLayout(this).apply {
+            setBackgroundColor(0xB3050710.toInt())
+            alpha = 0f
+            isClickable = true
+        }
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(32), dp(24), dp(32), dp(22))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xF2172238.toInt(), 0xF20C1222.toInt()),
+            ).apply {
+                cornerRadius = dp(24).toFloat()
+                setStroke(dp(1), withAlpha(accent, 0x66))
+            }
+            elevation = dp(16).toFloat()
+        }
+        card.addView(
+            label("SECTOR ${level.toString().padStart(2, '0')}", 11f, 0xFF8193AD.toInt(), bold = true).apply {
+                letterSpacing = 0.25f
+            },
+        )
+        card.addView(vgap(6))
+        card.addView(
+            label(if (result.victory) "Sector secured" else "Core breached", 26f, AndroidColor.WHITE, bold = true),
+        )
+        card.addView(vgap(10))
+        if (result.victory) {
+            val stars = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            for (i in 1..3) {
+                val lit = i <= result.stars
+                stars.addView(
+                    label("★", 30f, if (lit) Palette.Amber.argb else 0x33FFFFFF, bold = false).apply {
+                        setPadding(dp(4), 0, dp(4), 0)
+                        scaleX = 0f
+                        scaleY = 0f
+                        animate().scaleX(1f).scaleY(1f).setStartDelay(250L + i * 140L)
+                            .setDuration(380L).setInterpolator(OvershootInterpolator(2.4f)).start()
+                    },
+                )
+            }
+            card.addView(stars)
+            card.addView(vgap(12))
+        }
+        val stats = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        stats.addView(statBlock("\u2665\uFE0E ${result.livesRemaining}", "LIVES"))
+        stats.addView(gap(24))
+        stats.addView(statBlock("${(result.accuracy * 100).toInt()}%", "ACCURACY"))
+        if (result.victory) {
+            stats.addView(gap(24))
+            stats.addView(statBlock("+${result.credits}", "CREDITS"))
+        }
+        card.addView(stats)
+        card.addView(vgap(18))
+        val cta = label(if (result.victory) "Continue" else "Back to sectors", 14f, Palette.Ink.argb, bold = true).apply {
+            gravity = Gravity.CENTER
+            setPadding(dp(28), dp(12), dp(28), dp(12))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                if (result.victory) {
+                    intArrayOf(Palette.Cyan.argb, Palette.Violet.argb)
+                } else {
+                    intArrayOf(0xFFFF8A9B.toInt(), Palette.Danger.argb)
+                },
+            ).apply { cornerRadius = dp(999).toFloat() }
+            pressable(this)
+            setOnClickListener { finish() }
+        }
+        card.addView(cta)
+        // Children default to MATCH_PARENT, which a WRAP_CONTENT LinearLayout ignores when
+        // sizing itself (the 1px spacer would win). Make every child wrap and center instead.
+        for (i in 0 until card.childCount) {
+            val child = card.getChildAt(i)
+            val fixedWidth = child.layoutParams?.width?.takeIf { it >= 0 }
+            child.layoutParams = LinearLayout.LayoutParams(
+                fixedWidth ?: LinearLayout.LayoutParams.WRAP_CONTENT,
+                child.layoutParams?.height ?: LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { gravity = Gravity.CENTER_HORIZONTAL }
+        }
+
+        scrim.addView(card, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
+        root.addView(scrim, matchParent())
+        card.translationY = dp(24).toFloat()
+        card.scaleX = 0.94f
+        card.scaleY = 0.94f
+        scrim.animate().alpha(1f).setDuration(220L).start()
+        card.animate().translationY(0f).scaleX(1f).scaleY(1f).setDuration(320L)
+            .setInterpolator(OvershootInterpolator(1.2f)).start()
+        // Auto-return so the flow never stalls.
+        scrim.postDelayed({ if (!isFinishing) finish() }, 6000L)
+    }
+
+    private fun statBlock(value: String, caption: String): LinearLayout =
+        LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            addView(label(value, 17f, AndroidColor.WHITE, bold = true))
+            addView(label(caption, 10f, 0xFF6E8199.toInt(), bold = true).apply { letterSpacing = 0.18f })
+        }
+
+    // ---- view helpers --------------------------------------------------------------------
+
+    private fun glass(radius: Float): GradientDrawable =
+        GradientDrawable().apply {
+            cornerRadius = if (radius >= 999f) dp(999).toFloat() else dp(radius.toInt()).toFloat()
+            setColor(0xB3121A2E.toInt())
+            setStroke(dp(1), 0x1FFFFFFF)
+        }
+
+    private fun label(text: String, sp: Float, color: Int, bold: Boolean): TextView =
+        TextView(this).apply {
+            this.text = text
+            setTextColor(color)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
+            typeface = Typeface.create("sans-serif", if (bold) Typeface.BOLD else Typeface.NORMAL)
+            fontFeatureSettings = "tnum"
+        }
+
+    /** Springy press feedback for any tappable view. */
+    private fun pressable(view: View) {
+        view.isClickable = true
+        view.setOnTouchListener { v, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> v.animate().scaleX(0.93f).scaleY(0.93f).setDuration(90L).start()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(180L)
+                        .setInterpolator(OvershootInterpolator(3f)).start()
+            }
+            false
         }
     }
 
-    private fun actionChip(label: String, onClick: () -> Unit): TextView =
-        hudLabel(label).apply {
-            setPadding(dp(14), dp(8), dp(14), dp(8))
-            setBackgroundColor(0xFF101A2C.toInt())
-            setOnClickListener { onClick() }
-        }
+    private fun withAlpha(color: Int, alpha: Int): Int = (color and 0x00FFFFFF) or (alpha shl 24)
 
-    private fun metricChip(label: String, colorHex: String): TextView =
-        hudLabel(label).apply {
-            setTextColor(AndroidColor.parseColor(colorHex))
-            setPadding(dp(10), dp(4), dp(10), dp(4))
-            setBackgroundColor(0xFF101A2C.toInt())
-        }
+    private fun matchParent() = FrameLayout.LayoutParams(-1, -1)
 
-    private fun chipGap(): View =
-        View(this).apply {
-            layoutParams = LinearLayout.LayoutParams(dp(8), 1)
-        }
+    private fun gap(widthDp: Int): View =
+        View(this).apply { layoutParams = LinearLayout.LayoutParams(dp(widthDp), 1) }
+
+    private fun vgap(heightDp: Int): View =
+        View(this).apply { layoutParams = LinearLayout.LayoutParams(0, dp(heightDp)) }
+
+    private fun flex(): View =
+        View(this).apply { layoutParams = LinearLayout.LayoutParams(0, 1, 1f) }
 
     private fun levelSchedule(level: Int): List<SpawnEvent> {
         val events = ArrayList<SpawnEvent>()
@@ -354,35 +558,6 @@ class PulseDefenseActivity : PulseActivity() {
         }
         return events
     }
-
-    private fun colorFor(kindId: String): RgbaColor = when (kindId) {
-        "tank" -> RgbaColor(0.75f, 0.35f, 0.2f, 1f)
-        "fast" -> RgbaColor(0.3f, 0.85f, 0.55f, 1f)
-        "swarm" -> RgbaColor(0.55f, 0.7f, 0.2f, 1f)
-        "armored" -> RgbaColor(0.55f, 0.55f, 0.7f, 1f)
-        "boss" -> RgbaColor(0.9f, 0.2f, 0.35f, 1f)
-        else -> RgbaColor(0.8f, 0.8f, 0.8f, 1f)
-    }
-
-    private fun colorForTower(kind: TowerKind): RgbaColor = when (kind) {
-        TowerKind.KINETIC -> RgbaColor(0.24f, 0.86f, 1f, 1f)
-        TowerKind.SLOW -> RgbaColor(0.45f, 0.7f, 1f, 1f)
-        TowerKind.SPLASH -> RgbaColor(1f, 0.55f, 0.2f, 1f)
-    }
-
-    private fun hudLabel(text: String): TextView =
-        TextView(this).apply {
-            this.text = text
-            setTextColor(AndroidColor.parseColor("#3DDCFF"))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            typeface = Typeface.MONOSPACE
-            setPadding(dp(8), 0, dp(8), 0)
-        }
-
-    private fun space(): View =
-        View(this).apply {
-            layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
-        }
 
     private fun dp(value: Int): Int =
         TypedValue.applyDimension(
