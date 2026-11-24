@@ -43,9 +43,9 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 |---:|---|---|
 | 021 | Add `BooleanGrid` level mask helper for build slots | done |
 | 022 | Add build-slot model (row/col + world rect) | done |
-| 023 | Add path waypoints model from A* result | todo |
-| 024 | Unit-test A* open grid route | todo |
-| 025 | Unit-test A* blocked / alternate route | todo |
+| 023 | Add path waypoints model from A* result | done |
+| 024 | Unit-test A* open grid route | done |
+| 025 | Unit-test A* blocked / alternate route | done |
 | 026 | Add wave clock (FixedStep 60 tick source) | todo |
 | 027 | Add spawn scheduler (timing, queue size) | todo |
 | 028 | Unit-test spawn timing with fixed seed | todo |
