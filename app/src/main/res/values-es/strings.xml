@@ -6,8 +6,35 @@
     <string name="menu_how_to">CÓMO JUGAR</string>
     <string name="menu_back">ATRÁS</string>
     <string name="menu_levels_title">SECTORES</string>
+    <string name="menu_levels_subtitle">Limpia un sector para desbloquear el siguiente</string>
     <string name="menu_locked">BLOQUEADO</string>
     <string name="menu_credits">CRÉDITOS %1$d</string>
+    <string name="menu_ops_label">REJILLA DE DEFENSA EN LÍNEA</string>
+    <string name="menu_ready_label">LISTO PARA DESPLEGAR</string>
+    <string name="menu_start_blurb">Coloca torres en los pads, detén el convoy antes de la base ámbar y gana estrellas para el siguiente sector.</string>
+
+    <string name="howto_subtitle">Seis pasos · desliza las tarjetas</string>
+    <string name="howto_swipe_hint">DESLIZA PARA EL SIGUIENTE PASO →</string>
+    <string name="howto_step_label">PASO %1$d</string>
+
+    <string name="howto_1_title">Abre un sector</string>
+    <string name="howto_1_body">Toca JUGAR y elige un sector desbloqueado. Las campañas nuevas empiezan en el Sector 01.</string>
+
+    <string name="howto_2_title">Elige una torre</string>
+    <string name="howto_2_body">Usa la barra inferior para Kinetic, Slow o Splash. El chip elegido se resalta.</string>
+
+    <string name="howto_3_title">Construye en pads</string>
+    <string name="howto_3_body">Toca un pad gris junto al camino. Cada torre cuesta oro.</string>
+
+    <string name="howto_4_title">Detén el convoy</string>
+    <string name="howto_4_body">Los enemigos avanzan de izquierda a derecha. Las torres disparan solas. Un enemigo en la base ámbar cuesta una vida.</string>
+
+    <string name="howto_5_title">Pausa y velocidad</string>
+    <string name="howto_5_body">PAUSE congela la simulación. La velocidad cicla 1x → 2x → 3x.</string>
+
+    <string name="howto_6_title">Estrellas y créditos</string>
+    <string name="howto_6_body">Limpia la oleada con vidas para ★ y créditos. Se guardan las mejores estrellas.</string>
+
     <string name="howto_step_place">Elige una torre abajo y toca un pad para construir.</string>
     <string name="howto_step_kinds">Kinetic perfora armadura; Slow congela packs; Splash limpia swarms.</string>
     <string name="howto_step_leak">Evita fugas — cada enemigo en la base cuesta una vida.</string>

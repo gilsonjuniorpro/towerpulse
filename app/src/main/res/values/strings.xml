@@ -6,8 +6,36 @@
     <string name="menu_how_to">HOW TO PLAY</string>
     <string name="menu_back">BACK</string>
     <string name="menu_levels_title">SECTORS</string>
+    <string name="menu_levels_subtitle">Clear a sector to unlock the next lane</string>
     <string name="menu_locked">LOCKED</string>
     <string name="menu_credits">CREDITS %1$d</string>
+    <string name="menu_ops_label">DEFENSE GRID ONLINE</string>
+    <string name="menu_ready_label">DEPLOY WHEN READY</string>
+    <string name="menu_start_blurb">Place towers on the pads, stop the convoy before it hits the amber base, and bank stars for the next sector.</string>
+
+    <string name="howto_subtitle">Six steps · swipe across cards</string>
+    <string name="howto_swipe_hint">SWIPE FOR NEXT STEP →</string>
+    <string name="howto_step_label">STEP %1$d</string>
+
+    <string name="howto_1_title">Open a sector</string>
+    <string name="howto_1_body">Tap PLAY, then choose an unlocked sector. New campaigns start at Sector 01. Winning unlocks the next lane.</string>
+
+    <string name="howto_2_title">Pick a tower</string>
+    <string name="howto_2_body">Use the bottom bar to select Kinetic, Slow, or Splash. The selected chip highlights before you build.</string>
+
+    <string name="howto_3_title">Build on pads</string>
+    <string name="howto_3_body">Tap a gray pad beside the path. Each tower costs gold. Empty pads stay available until you spend.</string>
+
+    <string name="howto_4_title">Stop the convoy</string>
+    <string name="howto_4_body">Enemies march left→right along the ribbon. Towers auto-fire. If a foe reaches the amber base, you lose a life.</string>
+
+    <string name="howto_5_title">Use pause and speed</string>
+    <string name="howto_5_body">PAUSE freezes the sim. The speed chip cycles 1x → 2x → 3x so you can place under pressure or race a clear.</string>
+
+    <string name="howto_6_title">Earn stars and credits</string>
+    <string name="howto_6_body">Clear the wave with lives left for ★ stars and credits. Best stars are kept. Credits show on the menu shell.</string>
+
+    <!-- Kept for older references / fallbacks -->
     <string name="howto_step_place">Pick a tower on the bottom bar, then tap a pad to build.</string>
     <string name="howto_step_kinds">Kinetic hits armor hard; Slow freezes packs; Splash clears swarms.</string>
     <string name="howto_step_leak">Stop leaks — each enemy that reaches the base costs a life.</string>
