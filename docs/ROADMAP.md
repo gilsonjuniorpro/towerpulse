@@ -70,7 +70,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 047 | HUD next-wave + speed + pause hotspots | done |
 | 048 | Letterbox-safe overlay hit-test regression | done |
 | 049 | Screen shake visual-only on base hit | done |
-| 050 | Integration fixture: boot match with seed | todo |
+| 050 | Integration fixture: boot match with seed | done |
 
 ## 051–090 · Towers, targeting, pools, FX
 
