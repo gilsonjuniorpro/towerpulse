@@ -77,7 +77,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | ID | Slice | Status |
 |---:|---|---|
 | 051 | Tower kind catalog: kinetic / slow / splash | done |
-| 052 | Unit-test tower catalog stats | todo |
+| 052 | Unit-test tower catalog stats | done |
 | 053 | Tower instance + upgrade rank fields | todo |
 | 054 | Targeting: closest | todo |
 | 055 | Targeting: first / last on path | todo |
