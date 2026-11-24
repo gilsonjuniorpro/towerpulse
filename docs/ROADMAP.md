@@ -93,7 +93,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 065 | Fire cooldown / rate | done |
 | 066 | Muzzle flash FX batch | done |
 | 067 | Impact spark FX batch | done |
-| 068 | PointLight muzzle accent | todo |
+| 068 | PointLight muzzle accent | done |
 | 069 | Tower idle / attack visual states | todo |
 | 070 | Tower upgrade pulse motion | todo |
 | 071 | Buy tower spends gold | todo |
