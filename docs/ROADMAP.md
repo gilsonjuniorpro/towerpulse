@@ -67,7 +67,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 044 | Pause freezes sim, not Compose menus | done |
 | 045 | Unit-test pause does not mutate gold/lives | done |
 | 046 | HUD overlay chrome: gold, lives, wave | done |
-| 047 | HUD next-wave + speed + pause hotspots | todo |
+| 047 | HUD next-wave + speed + pause hotspots | done |
 | 048 | Letterbox-safe overlay hit-test regression | todo |
 | 049 | Screen shake visual-only on base hit | todo |
 | 050 | Integration fixture: boot match with seed | todo |
