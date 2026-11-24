@@ -1,0 +1,35 @@
+# Tower Pulse
+
+[![Platform](https://img.shields.io/badge/platform-Android-green)](docs/ROADMAP.md)
+[![Engine](https://img.shields.io/badge/engine-Pulse-blue)](docs/PULSE.md)
+
+2D tower defense for Android, rendered with **Pulse** (original GLES 2 runtime). Landscape playfield with letterbox when the device aspect does not match. Application id: `ca.towerpulse`.
+
+## Pulse history
+
+This repository started from a `git filter-repo` of the Pulse engine commits (sources, JVM tests, `docs/PULSE.md`, `NOTICE`). Package rename: `spacewar.ca.pulse` → `ca.towerpulse.pulse` (PR #1).
+
+Evidence:
+
+```bash
+git log --oneline --follow -- app/src/main/java/ca/towerpulse/pulse/Pulse.kt
+# reaches: Add Pulse, an original 2D Kotlin runtime, so combat can leave AndEngine.
+
+cat NOTICE
+# Pulse 2D engine (original)
+# Copyright (c) 2026 Gilson Junior
+```
+
+Engine index: [docs/PULSE.md](docs/PULSE.md) · In-tree README: [app/src/main/java/ca/towerpulse/pulse/README.md](app/src/main/java/ca/towerpulse/pulse/README.md)
+
+## Roadmap
+
+Phase 1 is tracked as **200+ small PRs** in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Orientation
+
+Fixed **landscape**. Combat hosts Pulse with `ResolutionFit.Letterbox` (target playfield 800×480).
+
+## License note
+
+Pulse © 2026 Gilson Junior — see [NOTICE](NOTICE).
