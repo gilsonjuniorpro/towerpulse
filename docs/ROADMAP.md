@@ -55,7 +55,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 032 | Add sell / refund rule | done |
 | 033 | Add `DefenseLoop` stub on GL thread | done |
 | 034 | Add `PulseDefenseActivity` boot (letterbox 800×480) | done |
-| 035 | Load empty TileMap stage for sector 1 fixture | todo |
+| 035 | Load empty TileMap stage for sector 1 fixture | done |
 | 036 | Place tower on valid slot only | todo |
 | 037 | Reject invalid / occupied slot | todo |
 | 038 | Unit-test slot occupancy | done |
