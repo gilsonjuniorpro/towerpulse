@@ -89,7 +89,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 061 | Slow tower applies move multiplier | done |
 | 062 | Splash tower AoE damage | done |
 | 063 | Unit-test splash radius damage | done |
-| 064 | Range check before fire | todo |
+| 064 | Range check before fire | done |
 | 065 | Fire cooldown / rate | todo |
 | 066 | Muzzle flash FX batch | todo |
 | 067 | Impact spark FX batch | todo |
