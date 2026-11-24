@@ -123,7 +123,7 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 |---:|---|---|
 | 091 | Enemy kinds: tank, fast, swarm, armored, boss | done |
 | 092 | Unit-test enemy catalog stats | done |
-| 093 | Enemy glyph atlas (readable silhouettes) | todo |
+| 093 | Enemy glyph atlas (readable silhouettes) | done |
 | 094 | Biome 1 tile set (hero sector polish) | todo |
 | 095 | Biome 2–5 tile sets (same language) | todo |
 | 096 | Sector / biome catalog (5 sectors) | done |
