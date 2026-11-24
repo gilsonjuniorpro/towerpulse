@@ -2,9 +2,13 @@ package ca.towerpulse.match
 
 import ca.towerpulse.gameplay.economy.BaseLives
 import ca.towerpulse.gameplay.economy.GoldWallet
+import ca.towerpulse.gameplay.grid.BuildSlotGrid
+import ca.towerpulse.gameplay.path.EnemyRoute
+import ca.towerpulse.gameplay.path.Waypoint
 import ca.towerpulse.gameplay.wave.SpawnEvent
 import ca.towerpulse.gameplay.wave.SpawnScheduler
 import ca.towerpulse.gameplay.wave.WaveClock
+import ca.towerpulse.pulse.path.GridCell
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -29,6 +33,11 @@ class DefenseLoopTest {
         }
     }
 
+    private fun testRoute() = EnemyRoute(
+        cells = listOf(GridCell(0, 0), GridCell(1, 0)),
+        waypoints = listOf(Waypoint(0f, 0f), Waypoint(200f, 0f)),
+    )
+
     private fun loop(
         events: List<SpawnEvent>,
         lives: Int = 3,
@@ -41,6 +50,9 @@ class DefenseLoopTest {
             scheduler = SpawnScheduler(events),
             lives = BaseLives(lives),
             gold = GoldWallet(gold),
+            slots = BuildSlotGrid(emptyList()),
+            route = testRoute(),
+            startingLives = lives,
             callbacks = cb,
         )
         return defense to cb
@@ -51,7 +63,7 @@ class DefenseLoopTest {
         val (defense, cb) = loop(listOf(SpawnEvent("fast", 0.5f)))
         repeat(29) { defense.update(1f / 60f) }
         assertEquals(0, cb.spawns.size)
-        defense.update(1f / 60f) // 30/60s == 0.5s → due
+        defense.update(1f / 60f)
         assertEquals(1, cb.spawns.size)
         assertEquals(1, defense.enemiesAlive)
     }
