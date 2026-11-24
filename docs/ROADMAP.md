@@ -46,9 +46,9 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | 023 | Add path waypoints model from A* result | done |
 | 024 | Unit-test A* open grid route | done |
 | 025 | Unit-test A* blocked / alternate route | done |
-| 026 | Add wave clock (FixedStep 60 tick source) | todo |
-| 027 | Add spawn scheduler (timing, queue size) | todo |
-| 028 | Unit-test spawn timing with fixed seed | todo |
+| 026 | Add wave clock (FixedStep 60 tick source) | done |
+| 027 | Add spawn scheduler (timing, queue size) | done |
+| 028 | Unit-test spawn timing with fixed seed | done |
 | 029 | Add base lives model + lose when 0 | todo |
 | 030 | Add gold wallet (earn / spend rules) | todo |
 | 031 | Unit-test insufficient gold rejects buy | todo |
