@@ -6,8 +6,35 @@
     <string name="menu_how_to">COMMENT JOUER</string>
     <string name="menu_back">RETOUR</string>
     <string name="menu_levels_title">SECTEURS</string>
+    <string name="menu_levels_subtitle">Terminez un secteur pour débloquer la suite</string>
     <string name="menu_locked">VERROUILLÉ</string>
     <string name="menu_credits">CRÉDITS %1$d</string>
+    <string name="menu_ops_label">GRILLE DE DÉFENSE EN LIGNE</string>
+    <string name="menu_ready_label">PRÊT À DÉPLOYER</string>
+    <string name="menu_start_blurb">Placez des tours sur les pads, stoppez le convoi avant la base ambre, et gagnez des étoiles pour le secteur suivant.</string>
+
+    <string name="howto_subtitle">Six étapes · glissez les cartes</string>
+    <string name="howto_swipe_hint">GLISSEZ POUR L’ÉTAPE SUIVANTE →</string>
+    <string name="howto_step_label">ÉTAPE %1$d</string>
+
+    <string name="howto_1_title">Ouvrez un secteur</string>
+    <string name="howto_1_body">Touchez JOUER, puis choisissez un secteur débloqué. Une nouvelle campagne commence au Secteur 01.</string>
+
+    <string name="howto_2_title">Choisissez une tour</string>
+    <string name="howto_2_body">Utilisez la barre du bas pour Kinetic, Slow ou Splash. La puce sélectionnée est mise en évidence.</string>
+
+    <string name="howto_3_title">Construisez sur les pads</string>
+    <string name="howto_3_body">Touchez un pad gris près du chemin. Chaque tour coûte de l’or.</string>
+
+    <string name="howto_4_title">Stoppez le convoi</string>
+    <string name="howto_4_body">Les ennemis avancent de gauche à droite. Les tours tirent seules. Un ennemi à la base ambre coûte une vie.</string>
+
+    <string name="howto_5_title">Pause et vitesse</string>
+    <string name="howto_5_body">PAUSE fige le jeu. La vitesse cycle 1x → 2x → 3x.</string>
+
+    <string name="howto_6_title">Étoiles et crédits</string>
+    <string name="howto_6_body">Terminez la vague avec des vies pour ★ et crédits. Les meilleurs scores restent.</string>
+
     <string name="howto_step_place">Choisissez une tour en bas, puis touchez un pad pour construire.</string>
     <string name="howto_step_kinds">Kinetic perce l’armure ; Slow gèle les packs ; Splash nettoie les swarms.</string>
     <string name="howto_step_leak">Stoppez les fuites — chaque ennemi à la base coûte une vie.</string>

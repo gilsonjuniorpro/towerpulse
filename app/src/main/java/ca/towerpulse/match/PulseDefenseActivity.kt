@@ -75,24 +75,28 @@ class PulseDefenseActivity : PulseActivity() {
         )
         val hud = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(16), dp(12), dp(16), dp(12))
-            setBackgroundColor(0x990B1220.toInt())
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            setBackgroundColor(0xE6080D18.toInt())
         }
-        hudGold = hudLabel("GOLD 0")
-        hudLives = hudLabel("LIVES 20")
-        hudWave = hudLabel("WAVE 1")
-        hudHint = hudLabel("TAP PADS · KINETIC")
+        hudGold = metricChip("GOLD 0", "#FFB020")
+        hudLives = metricChip("LIVES 20", "#FF4D6A")
+        hudWave = metricChip("WAVE 1", "#3DDCFF")
+        hudHint = hudLabel("TAP PADS · KINETIC").apply {
+            setTextColor(AndroidColor.parseColor("#9BB0C9"))
+        }
         btnPause = actionChip("PAUSE") { togglePause() }
         btnSpeed = actionChip("1x") { cycleSpeed() }
         hud.addView(hudGold)
-        hud.addView(space())
+        hud.addView(chipGap())
         hud.addView(hudLives)
-        hud.addView(space())
+        hud.addView(chipGap())
         hud.addView(hudWave)
         hud.addView(space())
         hud.addView(hudHint)
-        hud.addView(space())
+        hud.addView(chipGap())
         hud.addView(btnPause)
+        hud.addView(chipGap())
         hud.addView(btnSpeed)
         root.addView(
             hud,
@@ -105,18 +109,19 @@ class PulseDefenseActivity : PulseActivity() {
 
         val palette = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(12), dp(10), dp(12), dp(10))
-            setBackgroundColor(0xCC0B1220.toInt())
+            setPadding(dp(14), dp(12), dp(14), dp(14))
+            setBackgroundColor(0xF0080D18.toInt())
             gravity = Gravity.CENTER
         }
         for (kind in TowerKind.entries) {
-            val chip = actionChip("${kind.displayName.uppercase()} ${kind.cost}") {
+            val chip = actionChip("${kind.displayName.uppercase()}  ·  ${kind.cost}") {
                 selectedKind = kind
                 refreshPalette()
                 hudHint.text = "TAP PADS · ${kind.displayName.uppercase()}"
             }
             paletteButtons[kind] = chip
             palette.addView(chip)
+            palette.addView(chipGap())
         }
         refreshPalette()
         root.addView(
@@ -308,17 +313,31 @@ class PulseDefenseActivity : PulseActivity() {
     private fun refreshPalette() {
         for ((kind, chip) in paletteButtons) {
             val selected = kind == selectedKind
-            chip.setBackgroundColor(if (selected) 0xFF1E3A4F.toInt() else 0x00000000)
+            chip.setBackgroundColor(if (selected) 0xFF163447.toInt() else 0xFF101A2C.toInt())
             chip.setTextColor(
                 AndroidColor.parseColor(if (selected) "#3DDCFF" else "#9BB0C9"),
             )
+            chip.alpha = if (selected) 1f else 0.82f
         }
     }
 
     private fun actionChip(label: String, onClick: () -> Unit): TextView =
         hudLabel(label).apply {
-            setPadding(dp(10), dp(6), dp(10), dp(6))
+            setPadding(dp(14), dp(8), dp(14), dp(8))
+            setBackgroundColor(0xFF101A2C.toInt())
             setOnClickListener { onClick() }
+        }
+
+    private fun metricChip(label: String, colorHex: String): TextView =
+        hudLabel(label).apply {
+            setTextColor(AndroidColor.parseColor(colorHex))
+            setPadding(dp(10), dp(4), dp(10), dp(4))
+            setBackgroundColor(0xFF101A2C.toInt())
+        }
+
+    private fun chipGap(): View =
+        View(this).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(8), 1)
         }
 
     private fun levelSchedule(level: Int): List<SpawnEvent> {

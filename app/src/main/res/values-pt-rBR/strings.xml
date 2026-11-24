@@ -6,8 +6,35 @@
     <string name="menu_how_to">COMO JOGAR</string>
     <string name="menu_back">VOLTAR</string>
     <string name="menu_levels_title">SETORES</string>
+    <string name="menu_levels_subtitle">Limpe um setor para liberar a próxima rota</string>
     <string name="menu_locked">BLOQUEADO</string>
     <string name="menu_credits">CRÉDITOS %1$d</string>
+    <string name="menu_ops_label">GRADE DE DEFESA ONLINE</string>
+    <string name="menu_ready_label">PRONTO PARA IMPLANTAR</string>
+    <string name="menu_start_blurb">Coloque torres nos pads, pare o comboio antes da base âmbar e acumule estrelas para o próximo setor.</string>
+
+    <string name="howto_subtitle">Seis passos · deslize pelos cards</string>
+    <string name="howto_swipe_hint">DESLIZE PARA O PRÓXIMO PASSO →</string>
+    <string name="howto_step_label">PASSO %1$d</string>
+
+    <string name="howto_1_title">Abra um setor</string>
+    <string name="howto_1_body">Toque em JOGAR e escolha um setor liberado. Campanhas novas começam no Setor 01. Vencer libera a próxima rota.</string>
+
+    <string name="howto_2_title">Escolha a torre</string>
+    <string name="howto_2_body">Na barra inferior, selecione Kinetic, Slow ou Splash. O chip escolhido fica destacado antes de construir.</string>
+
+    <string name="howto_3_title">Construa nos pads</string>
+    <string name="howto_3_body">Toque em um pad cinza ao lado do caminho. Cada torre custa ouro. Pads vazios ficam disponíveis até você gastar.</string>
+
+    <string name="howto_4_title">Pare o comboio</string>
+    <string name="howto_4_body">Inimigos avançam da esquerda para a direita. As torres atiram sozinhas. Se alguém chega na base âmbar, você perde uma vida.</string>
+
+    <string name="howto_5_title">Use pausa e velocidade</string>
+    <string name="howto_5_body">PAUSE congela o jogo. O chip de velocidade cicla 1x → 2x → 3x para construir com calma ou acelerar a limpeza.</string>
+
+    <string name="howto_6_title">Ganhe estrelas e créditos</string>
+    <string name="howto_6_body">Limpe a onda com vidas restantes para ★ e créditos. As melhores estrelas ficam salvas. Créditos aparecem no menu.</string>
+
     <string name="howto_step_place">Escolha uma torre na barra inferior e toque em um pad para construir.</string>
     <string name="howto_step_kinds">Kinetic fura armadura; Slow congela packs; Splash limpa swarms.</string>
     <string name="howto_step_leak">Impeda vazamentos — cada inimigo na base custa uma vida.</string>
