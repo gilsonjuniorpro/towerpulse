@@ -7,4 +7,9 @@
     <string name="menu_back">VOLTAR</string>
     <string name="menu_levels_title">SETORES</string>
     <string name="menu_locked">BLOQUEADO</string>
+    <string name="menu_credits">CRÉDITOS %1$d</string>
+    <string name="howto_step_place">Escolha uma torre na barra inferior e toque em um pad para construir.</string>
+    <string name="howto_step_kinds">Kinetic fura armadura; Slow congela packs; Splash limpa swarms.</string>
+    <string name="howto_step_leak">Impeda vazamentos — cada inimigo na base custa uma vida.</string>
+    <string name="howto_step_stars">Limpe a onda com vidas restantes para estrelas, créditos e desbloqueios.</string>
 </resources>
