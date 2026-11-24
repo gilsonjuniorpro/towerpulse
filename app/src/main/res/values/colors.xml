@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tp_ink">#FF0B1220</color>
+    <color name="tp_panel">#FF152033</color>
+    <color name="tp_cyan">#FF3DDCFF</color>
+    <color name="tp_amber">#FFFFB020</color>
+    <color name="tp_metal">#FF8A96A8</color>
+</resources>

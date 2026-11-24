@@ -30,6 +30,25 @@ Phase 1 is tracked as **200+ small PRs** in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 Fixed **landscape**. Combat hosts Pulse with `ResolutionFit.Letterbox` (target playfield 800×480).
 
+## Run
+
+```bash
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+```
+
+Open the project in Android Studio (Giraffe+ / AGP 9.x). Install the debug APK on a device or emulator API 30+.
+
+## Architecture (Phase 1)
+
+| Area | Package |
+|---|---|
+| Pulse engine | `ca.towerpulse.pulse` |
+| Match host | `ca.towerpulse.match` (upcoming) |
+| Gameplay catalogs | `ca.towerpulse.gameplay` (upcoming) |
+| Room / prefs | `ca.towerpulse.repository` (upcoming) |
+| Compose UI | `ca.towerpulse.ui` |
+
 ## License note
 
 Pulse © 2026 Gilson Junior — see [NOTICE](NOTICE).
