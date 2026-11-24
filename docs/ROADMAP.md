@@ -17,22 +17,22 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 | ID | Slice | Status |
 |---:|---|---|
 | 001 | Document seed evidence + project README stub | done |
-| 002 | Add Gradle wrapper, root settings, version catalog | todo |
-| 003 | Add `:app` Android module (AGP, Kotlin 2.x, minSdk 30) | todo |
-| 004 | Wire Compose + Material 3 dependencies | todo |
-| 005 | Wire Room + KSP dependencies | todo |
-| 006 | Add empty `MainActivity` + landscape manifest | todo |
-| 007 | Add `en` / `pt-BR` / `es` / `fr` string skeletons | todo |
-| 008 | Add GitHub Actions unit-test workflow | todo |
+| 002 | Add Gradle wrapper, root settings, version catalog | done |
+| 003 | Add `:app` Android module (AGP, Kotlin 2.x, minSdk 30) | done |
+| 004 | Wire Compose + Material 3 dependencies | done |
+| 005 | Wire Room + KSP dependencies | done |
+| 006 | Add empty `MainActivity` + landscape manifest | done |
+| 007 | Add `en` / `pt-BR` / `es` / `fr` string skeletons | done |
+| 008 | Add GitHub Actions unit-test workflow | done |
 | 009 | Add nightly / labeled androidTest emulator job | todo |
-| 010 | Add `.gitignore`, `proguard-rules`, debug signing note | todo |
+| 010 | Add `.gitignore`, `proguard-rules`, debug signing note | done |
 | 011 | Document design tokens (sci-fi industrial cold) | todo |
 | 012 | Document atlas plan (towers, enemies, tiles, FX) | todo |
 | 013 | Add `docs/DESIGN.md` moodboard + motion rules | todo |
-| 014 | Smoke `assembleDebug` on CI | todo |
-| 015 | Keep Pulse JVM tests runnable under new package | todo |
-| 016 | Add application theme (no generic purple) | todo |
-| 017 | Add vector launcher icon placeholder | todo |
+| 014 | Smoke `assembleDebug` on CI | done |
+| 015 | Keep Pulse JVM tests runnable under new package | done |
+| 016 | Add application theme (no generic purple) | done |
+| 017 | Add vector launcher icon placeholder | done |
 | 018 | Add README run / test / architecture sections | todo |
 | 019 | Add screenshot placeholders folder | todo |
 | 020 | Gate merge: unit tests must pass | todo |

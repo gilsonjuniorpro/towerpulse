@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sci-fi industrial cold: deep space ink, cyan / amber signals. -->
+    <style name="Theme.TowerPulse" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/tp_cyan</item>
+        <item name="colorSecondary">@color/tp_amber</item>
+        <item name="android:statusBarColor">@color/tp_ink</item>
+        <item name="android:navigationBarColor">@color/tp_ink</item>
+        <item name="android:windowBackground">@color/tp_ink</item>
+    </style>
+</resources>
