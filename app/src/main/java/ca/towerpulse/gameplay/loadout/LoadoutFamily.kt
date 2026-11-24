@@ -9,4 +9,5 @@ enum class LoadoutFamily(
     val primary: TowerKind,
 ) {
     AEGIS("aegis", "Aegis", TowerKind.KINETIC),
+    FROST("frost", "Frost", TowerKind.SLOW),
 }
