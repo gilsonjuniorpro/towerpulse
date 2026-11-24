@@ -156,8 +156,8 @@ Application id: `ca.towerpulse` · Landscape · Pulse package: `ca.towerpulse.pu
 
 | ID | Slice | Status |
 |---:|---|---|
-| 121 | Star rating rules from lives + waves | todo |
-| 122 | Unit-test star rating | todo |
+| 121 | Star rating rules from lives + waves | done |
+| 122 | Unit-test star rating | done |
 | 123 | Credits earn on victory | todo |
 | 124 | Room entities: unlocks, stars, high scores | todo |
 | 125 | Room DAOs + type converters | todo |
