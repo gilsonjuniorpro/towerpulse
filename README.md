@@ -30,6 +30,22 @@ Phase 1 is tracked as **200+ small PRs** in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 Fixed **landscape**. Combat hosts Pulse with `ResolutionFit.Letterbox` (target playfield 800×480).
 
+## Playable demo (today)
+
+Loop on device:
+
+1. Launch → **PLAY** → pick an unlocked sector.
+2. Choose Kinetic / Slow / Splash on the bottom bar, tap pads to build.
+3. Survive the wave; victory banks stars/credits in Room and unlocks the next sector.
+4. **HOW TO PLAY** on the start screen summarizes the controls.
+
+```bash
+./gradlew :app:installDebug
+adb shell am start -n ca.towerpulse/.ui.activities.MainActivity
+```
+
+Recent ship slices: combat (#268), menus (#269), Room progress (#270), match palette (#271), How to Play (#272).
+
 ## Run
 
 ```bash
